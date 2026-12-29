@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paws &amp; Claws Pet Care — Grooming, Boarding, Vet &amp; Walking</title>
+<meta name="description" content="Paws & Claws Pet Care — friendly grooming, boarding, vet checkups and dog walking. Book a visit for your best friend.">
+<meta property="og:title" content="Paws &amp; Claws Pet Care — Grooming, Boarding, Vet &amp; Walking">
+<meta property="og:description" content="Happy pets, happy humans. Grooming, boarding, vet checkups and daily walks — all under one warm roof.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://picsum.photos/seed/petcare-hero/1200/630">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--orange:#ff7a29;--orange-d:#e85d04;--cream:#fff7ef;--teal:#0f766e;--ink:#2b2118;--muted:#7a6a5c;--card:#fff;--line:#f3e2cf}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+.demo-badge{position:fixed;top:14px;right:14px;z-index:100;background:#111;color:#fff;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:8px 14px;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.demo-badge span{color:#ffb703}
+header{background:linear-gradient(135deg,#ff9a3d,#ff6b35 55%,#e85d04);color:#fff;padding:22px 0 0;overflow:hidden}
+.nav{max-width:1100px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:800}
+.logo svg{width:40px;height:40px}
+.nav nav a{color:#fff;text-decoration:none;font-weight:600;margin-left:22px;font-size:15px}
+.nav nav a:hover{text-decoration:underline}
+.hero{max-width:1100px;margin:0 auto;padding:56px 20px 70px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.08;font-weight:900}
+.hero h1 em{font-style:normal;color:#ffe066}
+.hero p{margin:18px 0 26px;font-size:18px;opacity:.95;max-width:520px}
+.btn{display:inline-block;background:#fff;color:var(--orange-d);font-weight:800;padding:14px 28px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.btn-outline{background:transparent;color:#fff;border:2px solid #fff;margin-left:12px}
+.hero-card{background:#fff;color:var(--ink);border-radius:24px;padding:22px;box-shadow:0 20px 40px rgba(0,0,0,.2);transform:rotate(2deg)}
+.hero-card h3{font-size:18px;margin-bottom:12px}
+.pet-row{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.pet-row:last-child{border:0}
+.avatar{width:52px;height:52px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#fff}
+.paw{font-size:13px;color:var(--muted)}
+section{max-width:1100px;margin:0 auto;padding:64px 20px}
+.sec-head{text-align:center;max-width:640px;margin:0 auto 36px}
+.sec-head h2{font-size:clamp(28px,4vw,38px);font-weight:900}
+.sec-head p{color:var(--muted);margin-top:8px}
+.kicker{display:inline-block;background:#ffe8d6;color:var(--orange-d);font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:12px}
+.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.tab{border:2px solid var(--orange);background:#fff;color:var(--orange-d);font-weight:700;padding:10px 22px;border-radius:999px;cursor:pointer;font-size:15px}
+.tab.active,.tab:hover{background:var(--orange);color:#fff}
+.tab-panel{display:none;background:#fff;border-radius:24px;padding:32px;box-shadow:0 10px 30px rgba(0,0,0,.07);grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.tab-panel.active{display:grid}
+.tab-panel h3{font-size:26px;margin-bottom:10px}
+.tab-panel ul{margin:14px 0 18px 20px;color:var(--muted)}
+.price{font-size:26px;font-weight:900;color:var(--orange-d)}
+.price small{font-size:14px;color:var(--muted);font-weight:600}
+.tab-art{border-radius:18px;min-height:220px;display:flex;align-items:center;justify-content:center}
+.tab-art svg{width:120px;height:120px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:#fff;border-radius:20px;padding:26px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.card h3{margin:12px 0 6px;font-size:20px}
+.card p{color:var(--muted);font-size:15px}
+.icon{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center}
+.icon svg{width:28px;height:28px}
+.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+.fbtn{border:2px solid #e5d5c3;background:#fff;padding:9px 20px;border-radius:999px;cursor:pointer;font-weight:700;font-size:14px}
+.fbtn.active{background:var(--teal);border-color:var(--teal);color:#fff}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.pet-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.pet-card .face{height:170px;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:900;color:#fff}
+.pet-card .info{padding:18px}
+.pet-card h3{font-size:19px}
+.pet-card p{color:var(--muted);font-size:14px}
+.tag{display:inline-block;background:#e6f4f1;color:var(--teal);font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;margin-top:8px}
+.calc{background:linear-gradient(135deg,#0f766e,#14b8a6);border-radius:24px;color:#fff;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.calc h2{font-size:28px;margin-bottom:8px}
+.calc label{display:block;font-weight:700;margin:14px 0 6px;font-size:14px}
+.calc select,.calc input{width:100%;padding:12px;border-radius:10px;border:0;font-size:15px}
+.calc-result{background:rgba(255,255,255,.14);border-radius:16px;padding:22px;text-align:center}
+.calc-result .big{font-size:44px;font-weight:900}
+form.booking{background:#fff;border-radius:24px;padding:34px;box-shadow:0 10px 30px rgba(0,0,0,.07);display:grid;grid-template-columns:1fr 1fr;gap:18px}
+form.booking h2{grid-column:1/-1;font-size:28px}
+form.booking .full{grid-column:1/-1}
+label{font-weight:700;font-size:14px;display:block;margin-bottom:6px}
+input,select,textarea{width:100%;padding:12px 14px;border:2px solid #ead9c6;border-radius:12px;font-size:15px;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--orange)}
+.submit{background:var(--orange);color:#fff;font-weight:800;padding:15px;border:0;border-radius:999px;cursor:pointer;font-size:16px;grid-column:1/-1}
+.submit:hover{background:var(--orange-d)}
+.success{display:none;background:#dcfce7;color:#166534;border-radius:12px;padding:16px;font-weight:700;grid-column:1/-1}
+footer{background:#2b2118;color:#fff;padding:44px 20px;text-align:center}
+footer p{opacity:.8;font-size:14px;margin-top:8px}
+@media(max-width:760px){.hero,.tab-panel,.calc{grid-template-columns:1fr}.nav nav a{margin-left:12px}form.booking{grid-template-columns:1fr}form.booking .full{grid-column:auto}.hero-card{transform:none}}
+
+header{background:linear-gradient(135deg,rgba(255,154,61,.93),rgba(255,107,53,.93) 55%,rgba(232,93,4,.93)),url('https://picsum.photos/seed/petcare-hero/1600/900') center/cover}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:1000;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.35);text-decoration:none}
+.wa-float svg{width:32px;height:32px;fill:#fff}
+.wa-float:hover{transform:scale(1.08)}
+.vid-wrap{max-width:860px;margin:0 auto}
+.vid-wrap video{width:100%;border-radius:24px;display:block;background:#000}
+.share-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;align-items:center}
+.share-row span{color:#fff;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;opacity:.9}
+.share-btn{border:2px solid #fff;background:transparent;color:#fff;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:13px;font-weight:700}
+.share-btn:hover{background:#fff;color:var(--orange-d)}
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.blog-card{background:#fff;border-radius:20px;overflow:hidden;text-align:left;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.blog-card img{width:100%;height:170px;object-fit:cover;display:block}
+.blog-card .b-body{padding:20px}
+.blog-card h3{font-size:19px;margin:6px 0}
+.blog-card .b-date{color:var(--orange-d);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:800}
+.blog-card p{color:var(--muted);font-size:14px;margin:8px 0}
+.blog-card .more-text{display:none}
+.blog-card button{background:none;border:0;color:var(--orange-d);cursor:pointer;font-weight:800;padding:0;font-size:14px}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.shop-item{background:#fff;border-radius:20px;overflow:hidden;text-align:center;padding-bottom:20px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.shop-item img{width:100%;height:160px;object-fit:cover;display:block}
+.shop-item h3{font-size:18px;margin:14px 0 4px}
+.shop-item .s-price{color:var(--orange-d);font-weight:900;font-size:18px}
+.shop-item p{color:var(--muted);font-size:14px;padding:0 16px;margin:6px 0 14px}
+.shop-item .btn{background:var(--orange);color:#fff}
+.cart-bar{display:none;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#dcfce7;border:1px solid #86efac;color:#166534;border-radius:12px;padding:12px 18px;font-weight:700;margin-bottom:20px}
+.cart-bar a{color:#166534}
+.incl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;text-align:left}
+.incl-item{background:#fff;border-radius:16px;padding:16px 18px;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.incl-item b{color:var(--orange-d)}
+.map-wrap iframe{width:100%;height:340px;border:0;border-radius:24px}
+.news-box{max-width:560px;margin:0 auto;background:#fff;border-radius:24px;padding:36px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.07)}
+.news-box form{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;justify-content:center}
+.news-box input{flex:1;min-width:220px;padding:12px 14px;border:2px solid #ead9c6;border-radius:12px;font-size:15px}
+footer.site-slim{padding:18px 20px}
+footer.site-slim p{font-size:14px;margin:0}
+footer.site-slim a{color:#ffb703}
+</style>
+</head>
+<body>
+<div class="demo-badge">Demo Website <span>• Paws &amp; Claws</span></div>
+<header>
+  <div class="nav">
+    <div class="logo"><svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="62" r="26" fill="#fff"/><circle cx="24" cy="36" r="11" fill="#fff"/><circle cx="44" cy="26" r="11" fill="#fff"/><circle cx="64" cy="26" r="11" fill="#fff"/><circle cx="80" cy="40" r="11" fill="#fff"/></svg>Paws &amp; Claws</div>
+    <nav><a href="#services">Services</a><a href="#friends">Our Friends</a><a href="#calculator">Price Estimator</a><a href="#book">Book Now</a></nav>
+  </div>
+  <div class="hero">
+    <div>
+      <h1>Happy Pets, <em>Happy Humans.</em></h1>
+      <p>Grooming, boarding, vet checkups and daily walks — all under one warm roof, with carers who treat your pet like family.</p>
+      <a class="btn" href="#book">Book a Visit</a>
+      <a class="btn btn-outline" href="#services">See Services</a>
+      <div class="share-row"><span>Share this page:</span><button class="share-btn" type="button" onclick="shareDemo('facebook')">Facebook</button><button class="share-btn" type="button" onclick="shareDemo('instagram')">Instagram</button><button class="share-btn" type="button" onclick="shareDemo('whatsapp')">WhatsApp</button><button class="share-btn" type="button" onclick="shareDemo('x')">X</button></div>
+    </div>
+    <div class="hero-card">
+      <h3>Today at the centre</h3>
+      <div class="pet-row"><div class="avatar" style="background:#ff7a29">B</div><div><strong>Bruno</strong> — Golden Retriever<br><span class="paw">Grooming session • 10:30 AM</span></div></div>
+      <div class="pet-row"><div class="avatar" style="background:#0f766e">M</div><div><strong>Milo</strong> — Tabby Cat<br><span class="paw">Boarding • Day 2 of 5</span></div></div>
+      <div class="pet-row"><div class="avatar" style="background:#7c3aed">L</div><div><strong>Luna</strong> — Beagle<br><span class="paw">Morning walk • Completed</span></div></div>
+    </div>
+  </div>
+</header>
+
+<section id="services">
+  <div class="sec-head"><span class="kicker">Our Services — What We Do</span><h2>Care For Every Kind Of Best Friend</h2><p>Pick a service to see what is included and what it costs. No surprises, no hidden charges.</p></div>
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="grooming">Grooming</button>
+    <button class="tab" data-tab="boarding">Boarding</button>
+    <button class="tab" data-tab="vet">Vet Care</button>
+    <button class="tab" data-tab="walking">Dog Walking</button>
+    <button class="tab" data-tab="training">Pet Training</button>
+    <button class="tab" data-tab="taxi">Pet Taxi</button>
+  </div>
+  <div class="tab-panel active" id="tab-grooming">
+    <div><h3>Full Grooming Spa</h3><p>A gentle bath, blow-dry, brush-out, nail trim and ear clean — finished with a bow or bandana, your pet's choice.</p><ul><li>Warm-water bath with pet-safe shampoo</li><li>Breed-style haircut by certified groomers</li><li>Nail trim, ear clean &amp; teeth wipe</li></ul><p class="price">From $35 <small>/ session</small></p></div>
+    <div class="tab-art" style="background:linear-gradient(135deg,rgba(255,224,179,.3),rgba(255,183,3,.4)),url('https://picsum.photos/seed/petcare-grooming/800/600') center/cover"><svg viewBox="0 0 100 100" fill="#7c2d12"><circle cx="50" cy="62" r="26"/><circle cx="24" cy="36" r="11"/><circle cx="44" cy="26" r="11"/><circle cx="64" cy="26" r="11"/><circle cx="80" cy="40" r="11"/></svg></div>
+  </div>
+  <div class="tab-panel" id="tab-boarding">
+    <div><h3>Home-Style Boarding</h3><p>Your pet stays in a cosy private suite with playtime, cuddles and photo updates sent to you every evening.</p><ul><li>Private suite with comfy bed &amp; toys</li><li>3 play sessions + 2 walks a day</li><li>Daily photo &amp; video updates</li></ul><p class="price">From $28 <small>/ night</small></p></div>
+    <div class="tab-art" style="background:linear-gradient(135deg,rgba(153,246,228,.3),rgba(15,118,110,.4)),url('https://picsum.photos/seed/petcare-boarding/800/600') center/cover"><svg viewBox="0 0 100 100" fill="#fff"><path d="M15 55 L50 25 L85 55 V85 H15 Z"/><rect x="42" y="62" width="16" height="23"/></svg></div>
+  </div>
+  <div class="tab-panel" id="tab-vet">
+    <div><h3>Vet Checkups &amp; Vaccines</h3><p>Our in-house vet does friendly checkups, vaccinations and health advice — with treats, not stress.</p><ul><li>Full health check &amp; weight review</li><li>Vaccinations &amp; parasite protection</li><li>Diet and behaviour advice</li></ul><p class="price">From $25 <small>/ checkup</small></p></div>
+    <div class="tab-art" style="background:linear-gradient(135deg,#fecdd3,#e11d48)"><svg viewBox="0 0 100 100" fill="#fff"><path d="M50 88 C20 62 12 40 26 28 C36 20 48 26 50 34 C52 26 64 20 74 28 C88 40 80 62 50 88 Z"/></svg></div>
+  </div>
+  <div class="tab-panel" id="tab-walking">
+    <div><h3>Daily Dog Walking</h3><p>Reliable walkers, GPS-tracked routes and a tired, happy dog waiting at the door when you get home.</p><ul><li>30 or 60 minute walks, solo or group</li><li>GPS route shared after every walk</li><li>Same walker every day</li></ul><p class="price">From $15 <small>/ walk</small></p></div>
+    <div class="tab-art" style="background:linear-gradient(135deg,#c7d2fe,#6366f1)"><svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M15 80 C35 55 55 85 85 45"/><circle cx="85" cy="45" r="7" fill="#fff" stroke="none"/></svg></div>
+  </div>
+  <div class="tab-panel" id="tab-training">
+    <div><h3>Positive Pet Training</h3><p>Friendly, reward-based training for puppies and adult dogs — sit, stay, recall and calm walks on the lead.</p><ul><li>1-to-1 sessions with a certified trainer</li><li>Puppy socialisation classes every Saturday</li><li>Progress notes after every session</li></ul><p class="price">From $20 <small>/ session</small></p></div>
+    <div class="tab-art" style="background:linear-gradient(135deg,rgba(255,224,179,.35),rgba(255,183,3,.45)),url('https://picsum.photos/seed/petcare-training/800/600') center/cover"></div>
+  </div>
+  <div class="tab-panel" id="tab-taxi">
+    <div><h3>Pet Taxi &amp; Vet Runs</h3><p>Safe, air-conditioned rides to the vet, the groomer or the airport — with a carer riding along.</p><ul><li>Secure crates and seatbelts for every pet</li><li>Pickup and drop-off at your door</li><li>Same-day bookings when slots allow</li></ul><p class="price">From $18 <small>/ trip</small></p></div>
+    <div class="tab-art" style="background:linear-gradient(135deg,rgba(153,246,228,.35),rgba(15,118,110,.45)),url('https://picsum.photos/seed/petcare-taxi/800/600') center/cover"></div>
+  </div>
+</section>
+
+<section id="friends" style="background:#fff;border-radius:32px">
+  <div class="sec-head"><span class="kicker">Meet The Regulars</span><h2>Pet Profiles</h2><p>Some of the furry (and feathery) friends who visit us every week. Filter by type.</p></div>
+  <div class="filters">
+    <button class="fbtn active" data-filter="all">All Pets</button>
+    <button class="fbtn" data-filter="dog">Dogs</button>
+    <button class="fbtn" data-filter="cat">Cats</button>
+    <button class="fbtn" data-filter="other">Others</button>
+  </div>
+  <div class="gallery" id="gallery">
+    <div class="pet-card" data-type="dog"><div class="face" style="background:linear-gradient(rgba(0,0,0,.05),rgba(0,0,0,.3)),url('https://picsum.photos/seed/petcare-dog-1/800/600') center/cover"></div><div class="info"><h3>Bruno</h3><p>Golden Retriever • 3 yrs • Loves belly rubs and muddy puddles.</p><span class="tag">Dog • Grooming regular</span></div></div>
+    <div class="pet-card" data-type="cat"><div class="face" style="background:linear-gradient(rgba(0,0,0,.05),rgba(0,0,0,.3)),url('https://picsum.photos/seed/petcare-cat-1/800/600') center/cover"></div><div class="info"><h3>Milo</h3><p>Tabby Cat • 2 yrs • Professional napper, part-time biscuit maker.</p><span class="tag">Cat • Boarding guest</span></div></div>
+    <div class="pet-card" data-type="dog"><div class="face" style="background:linear-gradient(rgba(0,0,0,.05),rgba(0,0,0,.3)),url('https://picsum.photos/seed/petcare-dog-2/800/600') center/cover"></div><div class="info"><h3>Luna</h3><p>Beagle • 1 yr • Follows every smell. Has never met a stranger.</p><span class="tag">Dog • Walking club</span></div></div>
+    <div class="pet-card" data-type="cat"><div class="face" style="background:linear-gradient(rgba(0,0,0,.05),rgba(0,0,0,.3)),url('https://picsum.photos/seed/petcare-cat-2/800/600') center/cover"></div><div class="info"><h3>Simba</h3><p>Persian Cat • 4 yrs • Judges everyone silently from the window.</p><span class="tag">Cat • Grooming regular</span></div></div>
+    <div class="pet-card" data-type="other"><div class="face" style="background:linear-gradient(135deg,#22c55e,#15803d)">C</div><div class="info"><h3>Coco</h3><p>Parrot • 5 yrs • Says "hello" to every visitor. Means it.</p><span class="tag">Bird • Day care</span></div></div>
+    <div class="pet-card" data-type="dog"><div class="face" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8)">R</div><div class="info"><h3>Rocky</h3><p>German Shepherd • 5 yrs • Gentle giant. Best fetch player in town.</p><span class="tag">Dog • Vet checkups</span></div></div>
+  </div>
+</section>
+
+
+<section id="video">
+  <div class="sec-head"><span class="kicker">Watch The Fun</span><h2>A Happy Day At Paws &amp; Claws</h2><p>Watch two of our regulars running and playing in the field — this is the energy your pet comes home with after a day with us.</p></div>
+  <div class="vid-wrap"><video controls preload="metadata" poster="https://picsum.photos/seed/petcare-video/800/600"><source src="https://videos.pexels.com/video-files/8731195/8731195-hd_1920_1080_25fps.mp4" type="video/mp4">Your browser does not support the video tag. Watch the clip on <a href="https://www.pexels.com/video/cute-dog-at-the-beach-8731195/" target="_blank" rel="noopener">Pexels</a>.</video></div>
+  <p style="text-align:center;color:var(--muted);margin-top:14px;font-size:13px">Video: Pexels — a happy dog enjoying the beach.</p>
+</section>
+
+<section id="calculator">
+  <div class="calc">
+    <div>
+      <h2>Quick Price Estimator</h2>
+      <p>Build your visit in seconds and see an instant estimate. Final price is confirmed when you book.</p>
+      <label for="calc-service">Service</label>
+      <select id="calc-service"><option value="35">Grooming — from $35</option><option value="28">Boarding — $28 / night</option><option value="25">Vet Checkup — $25</option><option value="15">Dog Walking — $15 / walk</option></select>
+      <label for="calc-qty">How many sessions / nights / walks?</label>
+      <input type="number" id="calc-qty" min="1" max="30" value="1">
+      <label for="calc-size">Pet size</label>
+      <select id="calc-size"><option value="0">Small (under 10 kg)</option><option value="5">Medium (10–25 kg) — +$5</option><option value="10">Large (over 25 kg) — +$10</option></select>
+    </div>
+    <div class="calc-result">
+      <p>Estimated total</p>
+      <div class="big" id="calc-total">$35</div>
+      <p id="calc-detail">1 × Grooming • Small pet</p>
+      <p style="font-size:13px;opacity:.85;margin-top:10px">Includes all care, treats and photo updates.</p>
+    </div>
+  </div>
+</section>
+
+
+<section id="blog">
+  <div class="sec-head"><span class="kicker">Pet Parent Blog</span><h2>Tips For Happy Pets</h2><p>Simple, vet-approved advice from our carers — written for real pet parents.</p></div>
+  <div class="blog-grid">
+    <article class="blog-card"><img src="https://picsum.photos/seed/petcare-blog-1/800/600" alt="Dog being gently groomed" loading="lazy"><div class="b-body"><div class="b-date">Dec 18, 2026 • Grooming</div><h3>How Often Should You Groom Your Dog?</h3><p>It depends on the coat — but the brush matters more than the bath. Here is the routine we recommend.</p><p class="more-text">Short-coated dogs do well with a weekly brush and a bath every 6–8 weeks. Long or curly coats need brushing every other day to stop matting, plus a professional groom every 6 weeks. And always brush before the bath — wet mats only get tighter.</p><button type="button" onclick="togglePost(this)">Read more</button></div></article>
+    <article class="blog-card"><img src="https://picsum.photos/seed/petcare-blog-2/800/600" alt="Cat resting comfortably at home" loading="lazy"><div class="b-body"><div class="b-date">Dec 09, 2026 • Boarding</div><h3>First Boarding Stay? Do This First</h3><p>A little preparation turns a nervous first stay into a happy holiday for your cat or dog.</p><p class="more-text">Book a short trial day first so your pet meets the team and the smells. Pack their own bed or blanket, their usual food, and one favourite toy. Tell us their routine — feeding times, fears, favourite games — and we will follow it exactly, with a photo update every evening.</p><button type="button" onclick="togglePost(this)">Read more</button></div></article>
+    <article class="blog-card"><img src="https://picsum.photos/seed/petcare-blog-3/800/600" alt="Dog walking happily on a lead" loading="lazy"><div class="b-body"><div class="b-date">Nov 29, 2026 • Walking</div><h3>The 30-Minute Walk That Tires A Dog Out</h3><p>It is not about distance — it is about sniffing, training and play mixed into one walk.</p><p class="more-text">Let your dog sniff: ten minutes of sniffing tires a dog out more than thirty minutes of marching. Mix in five minutes of training games, a short play burst, and a calm walk home. A dog that has sniffed, thought and played sleeps happily all afternoon.</p><button type="button" onclick="togglePost(this)">Read more</button></div></article>
+  </div>
+</section>
+
+<section id="petshop">
+  <div class="sec-head"><span class="kicker">Pet Supplies Shop</span><h2>Our Little Pet Shop</h2><p>Food, toys and comforts our carers actually use — order online and collect at your next visit.</p></div>
+  <div class="cart-bar" id="cartBar"><span id="cartCount">0 items</span><span>Total: <span id="cartTotal">$0</span></span><a href="#book">Checkout at booking &rarr;</a></div>
+  <div class="shop-grid">
+    <div class="shop-item"><img src="https://picsum.photos/seed/petcare-shop-1/800/600" alt="Durable chew toy" loading="lazy"><h3>Tough Chew Toy</h3><p>Near-indestructible rubber toy — Bruno approved, three years running.</p><div class="s-price">$12</div><br><button class="btn" type="button" onclick="addToCart('Tough Chew Toy',12,this)">Add to Cart</button></div>
+    <div class="shop-item"><img src="https://picsum.photos/seed/petcare-shop-2/800/600" alt="Premium pet food" loading="lazy"><h3>Premium Pet Food 2kg</h3><p>Vet-recommended kibble for adult dogs and cats.</p><div class="s-price">$28</div><br><button class="btn" type="button" onclick="addToCart('Premium Pet Food 2kg',28,this)">Add to Cart</button></div>
+    <div class="shop-item"><img src="https://picsum.photos/seed/petcare-shop-3/800/600" alt="Cosy pet bed" loading="lazy"><h3>Cosy Donut Bed</h3><p>Machine-washable calming bed — Milo's top pick for naps.</p><div class="s-price">$45</div><br><button class="btn" type="button" onclick="addToCart('Cosy Donut Bed',45,this)">Add to Cart</button></div>
+  </div>
+</section>
+
+<section id="included">
+  <div class="sec-head"><span class="kicker">Everything Included</span><h2>What's Included In Your Website</h2><p>This demo already includes everything listed below — try the blog, share buttons, map, forms and shop on this very page.</p></div>
+  <div class="incl-grid">
+    <div class="incl-item"><b>&#10003; Fully responsive design</b><br>Looks perfect on phones, tablets and desktops.</div>
+    <div class="incl-item"><b>&#10003; Blog integration</b><br>Built-in pet parent blog with posts, dates and categories.</div>
+    <div class="incl-item"><b>&#10003; Social media sharing</b><br>Share buttons for Facebook, Instagram, WhatsApp and X.</div>
+    <div class="incl-item"><b>&#10003; Google Maps integration</b><br>Your centre location on a live map so pet parents can find you.</div>
+    <div class="incl-item"><b>&#10003; Custom contact form</b><br>Booking form with instant confirmation.</div>
+    <div class="incl-item"><b>&#10003; E-commerce &amp; booking</b><br>Sell pet supplies online or take paid bookings — cart included.</div>
+    <div class="incl-item"><b>&#10003; Free SEO</b><br>Search-friendly titles, descriptions and Open Graph tags.</div>
+    <div class="incl-item"><b>&#10003; Speed optimization</b><br>Lightweight pages that load fast on any connection.</div>
+    <div class="incl-item"><b>&#10003; User-friendly admin panel</b><br>Update services, prices and posts yourself — no coding needed.</div>
+    <div class="incl-item"><b>&#10003; Theme customization</b><br>Colours, fonts and layouts matched to your brand.</div>
+    <div class="incl-item"><b>&#10003; 24/7 support</b><br>Help whenever you need it, day or night.</div>
+    <div class="incl-item"><b>&#10003; Newsletter &amp; opt-in forms</b><br>Grow your mailing list with built-in signup forms.</div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="sec-head"><span class="kicker">Find Us</span><h2>Visit The Centre</h2><p>12 Pet Lane, DHA, Karachi — drop by for a tour, or book a visit first.</p></div>
+  <div class="map-wrap"><iframe title="Paws and Claws Pet Care location map" src="https://www.google.com/maps?q=DHA%20Karachi%2C%20Pakistan&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+</section>
+
+<section id="newsletter">
+  <div class="news-box">
+    <h2 style="font-size:28px">The Happy Pets Letter</h2>
+    <p style="color:var(--muted)">Monthly pet care tips and centre news. No spam, ever.</p>
+    <form onsubmit="subNews(event)"><input type="email" required placeholder="Your email address" aria-label="Email address"><button class="submit" type="submit" style="grid-column:auto;padding:12px 28px">Subscribe</button></form>
+  </div>
+</section>
+
+<section id="book">
+  <form class="booking" id="booking-form">
+    <h2>Book a Visit</h2>
+    <div><label for="owner">Your Name</label><input id="owner" required placeholder="e.g. Ayesha Khan"></div>
+    <div><label for="petname">Pet's Name</label><input id="petname" required placeholder="e.g. Bruno"></div>
+    <div><label for="service">Service</label><select id="service"><option>Grooming</option><option>Boarding</option><option>Vet Checkup</option><option>Dog Walking</option></select></div>
+    <div><label for="date">Preferred Date</label><input type="date" id="date" required></div>
+    <div class="full"><label for="notes">Anything we should know? (allergies, fears, favourite toy)</label><textarea id="notes" rows="3" placeholder="Tell us about your pet..."></textarea></div>
+    <div class="success" id="booking-success"></div>
+    <button class="submit" type="submit">Request Booking</button>
+  </form>
+</section>
+
+<footer class="site-slim">
+  <p><b>Paws &amp; Claws Pet Care</b> &nbsp;·&nbsp; Open Mon–Sat, 8 AM – 8 PM &nbsp;·&nbsp; <a href="https://www.fiverr.com/ruffy_web_studi/build-a-fast-mobile-friendly-business-website" target="_blank" rel="noopener">Hire Me on Fiverr</a> &nbsp;·&nbsp; <a href="mailto:ruffy18121618@gmail.com">ruffy18121618@gmail.com</a> &nbsp;·&nbsp; <a href="https://www.instagram.com/ruffy_web_studio" target="_blank" rel="noopener">@ruffy_web_studio</a> &nbsp;·&nbsp; <a href="https://wa.me/923053702871" target="_blank" rel="noopener">WhatsApp: +92 305 3702871</a> &nbsp;·&nbsp; <a href="https://ruffy-web-studio.github.io/ruffy-web-studio-website/" target="_blank" rel="noopener">Official Website</a> &nbsp;·&nbsp; <a href="https://ruffy-web-studio.github.io/ruffy-web-studio-website/">Demo Website By Ruffy Web Studio</a></p>
+</footer>
+
+<script>
+document.querySelectorAll('.tab').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(b){b.classList.remove('active')});
+    document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active')});
+    btn.classList.add('active');
+    document.getElementById('tab-'+btn.dataset.tab).classList.add('active');
+  });
+});
+document.querySelectorAll('.fbtn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.fbtn').forEach(function(b){b.classList.remove('active')});
+    btn.classList.add('active');
+    var f=btn.dataset.filter;
+    document.querySelectorAll('.pet-card').forEach(function(card){
+      card.style.display=(f==='all'||card.dataset.type===f)?'':'none';
+    });
+  });
+});
+function calc(){
+  var price=parseInt(document.getElementById('calc-service').value,10);
+  var qty=parseInt(document.getElementById('calc-qty').value,10)||1;
+  var extra=parseInt(document.getElementById('calc-size').value,10);
+  var total=(price+extra)*qty;
+  var name=document.getElementById('calc-service').selectedOptions[0].text.split(' — ')[0];
+  var size=document.getElementById('calc-size').selectedOptions[0].text.split(' (')[0];
+  document.getElementById('calc-total').textContent='$'+total;
+  document.getElementById('calc-detail').textContent=qty+' × '+name+' • '+size+' pet';
+}
+['calc-service','calc-qty','calc-size'].forEach(function(id){document.getElementById(id).addEventListener('input',calc)});
+calc();
+document.getElementById('booking-form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var name=document.getElementById('owner').value;
+  var pet=document.getElementById('petname').value;
+  var svc=document.getElementById('service').value;
+  var date=document.getElementById('date').value;
+  var box=document.getElementById('booking-success');
+  box.textContent='Thank you, '+name+'! Your '+svc.toLowerCase()+' booking for '+pet+' on '+date+' has been requested. We will call you to confirm.';
+  box.style.display='block';
+  box.scrollIntoView({behavior:'smooth',block:'center'});
+});
+</script>
+<a class="wa-float" href="https://wa.me/923053702871?text=Hello%2C%20I%20saw%20your%20demo%20website%20and%20I%20want%20a%20website%20for%20my%20business" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+<script>
+function shareDemo(net){var u=encodeURIComponent(window.location.href);var t=encodeURIComponent(document.title);var urls={facebook:'https://www.facebook.com/sharer/sharer.php?u='+u,x:'https://twitter.com/intent/tweet?url='+u+'&text='+t,whatsapp:'https://wa.me/?text='+t+'%20'+u};if(net==='instagram'){window.open('https://www.instagram.com/ruffy_web_studio/','_blank');return;}window.open(urls[net],'_blank','width=640,height=560');}
+function togglePost(btn){var m=btn.parentElement.querySelector('.more-text');if(!m)return;var open=m.style.display==='block';m.style.display=open?'none':'block';btn.textContent=open?'Read more':'Show less';}
+function subNews(e){e.preventDefault();var f=e.target;f.innerHTML='<p style="font-weight:700">Thank you for subscribing! You will receive our next update by email.</p>';}
+var cartCount=0,cartTotal=0;
+function addToCart(name,price,btn){cartCount++;cartTotal+=price;var bar=document.getElementById('cartBar');if(bar){bar.style.display='flex';document.getElementById('cartCount').textContent=cartCount+' item'+(cartCount===1?'':'s');document.getElementById('cartTotal').textContent='$'+cartTotal;}if(btn){btn.textContent='Added \u2713';btn.disabled=true;}}
+</script>
+</body>
+</html>
